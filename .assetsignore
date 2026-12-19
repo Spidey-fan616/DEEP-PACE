@@ -1,0 +1,5 @@
+worker.js
+wrangler.jsonc
+.gitignore
+.assetsignore
+README.md
