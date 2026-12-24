@@ -4,208 +4,266 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101322">
 
-<title>DEEP PACE AI</title>
+<title>DEEP PACE 2.0</title>
 
 <style>
 :root {
-  --bg: #10131c;
-  --panel: #191e2b;
-  --text: #f5f6fa;
-  --muted: #b7bfd0;
-  --border: #303849;
-  --ai: #222a3a;
-  --user: #394b91;
-  --accent: #687cff;
+  --bg:#101322;
+  --panel:#191e31;
+  --text:#f5f6fa;
+  --muted:#aab2c8;
+  --border:#30364c;
+  --ai:#20283d;
+  --user:#303d66;
+  --accent:#829cff;
 }
 
 body.light {
-  --bg: #f3f5fa;
-  --panel: #ffffff;
-  --text: #171923;
-  --muted: #596273;
-  --border: #d9deea;
-  --ai: #e5e9f2;
-  --user: #dce4ff;
-  --accent: #5268e8;
+  --bg:#f2f4fa;
+  --panel:#ffffff;
+  --text:#172039;
+  --muted:#596273;
+  --border:#d9deea;
+  --ai:#e4e9f5;
+  --user:#d3defb;
+  --accent:#5268e8;
 }
 
 * {
-  box-sizing: border-box;
+  box-sizing:border-box;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  transition: background .2s, color .2s;
-}
-
-header {
-  padding: 16px 20px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: #8b9cff;
-}
-
-.logo span {
-  color: var(--text);
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  height:100vh;
+  height:100dvh;
 }
 
 button {
-  cursor: pointer;
-  border: 0;
-  border-radius: 9px;
-  padding: 11px 14px;
-  background: var(--accent);
-  color: white;
-  font-weight: bold;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:11px 14px;
+  background:var(--panel);
+  color:var(--text);
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover {
+  border-color:var(--accent);
 }
 
 button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
+  opacity:.5;
+  cursor:not-allowed;
 }
 
-#layout {
-  display: flex;
-  height: calc(100dvh - 65px);
-  min-height: 400px;
+#app {
+  display:flex;
+  height:100%;
 }
 
 aside {
-  width: 220px;
-  padding: 15px;
-  background: var(--panel);
-  flex-shrink: 0;
+  width:245px;
+  padding:20px;
+  background:var(--panel);
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  flex-shrink:0;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:bold;
+  color:var(--accent);
+  margin-bottom:15px;
+}
+
+.logo span {
+  color:var(--text);
 }
 
 aside button {
-  width: 100%;
-  margin-bottom: 12px;
+  width:100%;
+  text-align:left;
+}
+
+.tagline {
+  margin-top:auto;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
 }
 
 main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+
+header {
+  padding:17px 22px;
+  border-bottom:1px solid var(--border);
+  font-weight:bold;
+  font-size:18px;
 }
 
 #messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.msg {
-  padding: 13px 16px;
-  border-radius: 13px;
-  max-width: 85%;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.user {
-  background: var(--user);
-  align-self: flex-end;
-}
-
-.ai {
-  background: var(--ai);
-  align-self: flex-start;
-}
-
-.error {
-  border: 1px solid #d97777;
+  flex:1;
+  overflow-y:auto;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
 }
 
 .welcome {
-  text-align: center;
-  margin: auto;
-  max-width: 500px;
-  padding: 20px;
+  text-align:center;
+  margin:auto;
+  max-width:550px;
+  padding:20px;
 }
 
 .welcome h1 {
-  font-size: 34px;
-  color: #8b9cff;
+  font-size:35px;
+  color:var(--accent);
 }
 
-.welcome p,
-small {
-  color: var(--muted);
+.welcome p {
+  color:var(--muted);
+  line-height:1.6;
 }
 
-#mode {
-  margin: 10px 14px;
-  color: var(--muted);
-  font-size: 13px;
+.msg {
+  max-width:850px;
+  width:fit-content;
+  padding:14px 17px;
+  border-radius:13px;
+  line-height:1.65;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.user {
+  align-self:flex-end;
+  background:var(--user);
+}
+
+.ai {
+  align-self:flex-start;
+  background:var(--ai);
+}
+
+.error {
+  border:1px solid #d97777;
+}
+
+#status {
+  color:var(--muted);
+  padding:5px 15px;
+  text-align:center;
+  font-size:12px;
 }
 
 #composer {
-  display: flex;
-  gap: 9px;
-  padding: 14px;
-  border-top: 1px solid var(--border);
+  border-top:1px solid var(--border);
+  padding:15px;
 }
 
-#prompt {
-  flex: 1;
-  min-width: 0;
-  resize: vertical;
-  max-height: 130px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 13px;
-  background: var(--panel);
-  color: var(--text);
-  font-size: 16px;
+.input-area {
+  max-width:950px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
 }
 
-#prompt:focus {
-  outline: 2px solid var(--accent);
+textarea {
+  flex:1;
+  min-width:0;
+  resize:vertical;
+  min-height:50px;
+  max-height:130px;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--panel);
+  color:var(--text);
+  font-size:16px;
 }
 
-@media(max-width:600px) {
+textarea:focus {
+  outline:2px solid var(--accent);
+}
+
+.send {
+  background:var(--accent);
+  color:#101322;
+  border:0;
+}
+
+#imageInput {
+  display:none;
+}
+
+#imagePreview {
+  max-width:950px;
+  margin:8px auto;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:650px) {
   aside {
-    width: 105px;
-    padding: 8px;
-  }
-
-  aside button {
-    font-size: 11px;
-    padding: 9px 4px;
-  }
-
-  #messages {
-    padding: 12px;
-  }
-
-  .msg {
-    max-width: 95%;
+    width:75px;
+    padding:9px 5px;
+    gap:10px;
   }
 
   .logo {
-    font-size: 19px;
+    font-size:11px;
+    margin-bottom:8px;
+  }
+
+  aside button {
+    font-size:10px;
+    padding:9px 3px;
+    text-align:center;
+  }
+
+  .tagline {
+    font-size:9px;
+  }
+
+  #messages {
+    padding:12px;
+  }
+
+  .welcome h1 {
+    font-size:27px;
+  }
+
+  .msg {
+    max-width:95%;
   }
 
   header {
-    padding: 12px;
+    padding:14px;
+  }
+
+  .input-area {
+    gap:5px;
+  }
+
+  .input-area button {
+    padding:10px 8px;
   }
 }
 </style>
@@ -213,75 +271,93 @@ small {
 
 <body>
 
-<header>
+<div id="app">
+
+<aside>
   <div class="logo">DEEP <span>PACE</span></div>
-  <button onclick="newChat()">+ New Chat</button>
-</header>
 
-<div id="layout">
+  <button onclick="newChat()">＋ New Chat</button>
+  <button onclick="toggleTheme()">☼ Theme</button>
+  <button onclick="clearChat()">Clear Chat</button>
 
-  <aside>
-    <button onclick="newChat()">New Chat</button>
-    <button onclick="toggleTheme()">Light / Dark</button>
-    <button onclick="clearChat()">Clear Chat</button>
+  <button onclick="speakLast()">🔊 Read Last Reply</button>
 
-    <p>
-      <small>Think Deeper.<br>Move Faster.</small>
-    </p>
-  </aside>
+  <div class="tagline">
+    Think Deeper.<br>
+    Move Faster.<br><br>
+    Version 2.0
+  </div>
+</aside>
 
-  <main>
+<main>
 
-    <div id="messages" aria-live="polite">
-      <div class="welcome" id="welcome">
-        <h1>DEEP PACE AI</h1>
-        <p>Your intelligent assistant. Ask, learn, create and explore.</p>
-        <small>Welcome! What would you like to do today?</small>
-      </div>
-    </div>
+<header>DEEP PACE 2.0</header>
 
-    <div id="mode">
-      Mode: <b>AI Assistant</b>
-    </div>
+<div id="messages" aria-live="polite">
+  <div class="welcome" id="welcome">
+    <h1>Think Deeper. Move Faster.</h1>
+    <p>Your AI assistant for learning, coding and creativity.</p>
+    <p>What would you like to explore today?</p>
+  </div>
+</div>
 
-    <div id="composer">
-      <textarea
-        id="prompt"
-        rows="1"
-        placeholder="Message DEEP PACE..."
-        aria-label="Your message"
-      ></textarea>
+<div id="status">AI assistant ready</div>
 
-      <button id="sendButton" onclick="sendMessage()">
-        Send
-      </button>
-    </div>
+<div id="composer">
 
-  </main>
+  <div id="imagePreview"></div>
+
+  <div class="input-area">
+
+    <textarea
+      id="prompt"
+      rows="1"
+      placeholder="Message DEEP PACE..."
+      aria-label="Your message"
+    ></textarea>
+
+    <button id="voiceButton" onclick="startVoice()">🎤</button>
+
+    <button onclick="document.getElementById('imageInput').click()">＋</button>
+
+    <input
+      type="file"
+      id="imageInput"
+      accept="image/*"
+      onchange="selectImage()"
+    >
+
+    <button id="sendButton" class="send" onclick="sendMessage()">
+      Send
+    </button>
+
+  </div>
+</div>
+
+</main>
 </div>
 
 <script>
-const messages = document.getElementById("messages");
+const messagesBox = document.getElementById("messages");
 const promptBox = document.getElementById("prompt");
 const sendButton = document.getElementById("sendButton");
+const statusBox = document.getElementById("status");
 
 let conversation = [];
 let busy = false;
 let chatVersion = 0;
+let lastReply = "";
+let selectedImage = null;
 
-function addMessage(text, type) {
-  const welcome = document.getElementById("welcome");
-
-  if (welcome) {
-    welcome.remove();
-  }
+function addMessage(text,type) {
+  document.getElementById("welcome")?.remove();
 
   const div = document.createElement("div");
   div.className = "msg " + type;
   div.textContent = text;
 
-  messages.appendChild(div);
-  messages.scrollTop = messages.scrollHeight;
+  messagesBox.appendChild(div);
+  messagesBox.scrollTop = messagesBox.scrollHeight;
 
   return div;
 }
@@ -291,15 +367,15 @@ async function sendMessage() {
 
   if (!text || busy) return;
 
-  const currentVersion = chatVersion;
+  const version = chatVersion;
 
-  addMessage(text, "user");
+  addMessage(text,"user");
 
   promptBox.value = "";
 
   conversation.push({
-    role: "user",
-    content: text
+    role:"user",
+    content:text
   });
 
   busy = true;
@@ -311,14 +387,16 @@ async function sendMessage() {
     "ai"
   );
 
+  statusBox.textContent = "Connecting to AI...";
+
   try {
     const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
       },
-      body: JSON.stringify({
-        messages: conversation.slice(-10)
+      body:JSON.stringify({
+        messages:conversation.slice(-10)
       })
     });
 
@@ -328,40 +406,44 @@ async function sendMessage() {
       throw new Error(data.error || "AI request failed");
     }
 
-    if (currentVersion !== chatVersion) return;
+    if (version !== chatVersion) return;
 
     if (typeof data.reply !== "string" || !data.reply.trim()) {
-      throw new Error("The AI returned an empty response.");
+      throw new Error("Empty AI response");
     }
 
     loading.textContent = data.reply;
 
     conversation.push({
-      role: "assistant",
-      content: data.reply
+      role:"assistant",
+      content:data.reply
     });
 
     conversation = conversation.slice(-10);
 
-  } catch (error) {
-    if (currentVersion !== chatVersion) return;
+    lastReply = data.reply;
+
+    statusBox.textContent = "AI assistant ready";
+
+  } catch(error) {
+
+    if (version !== chatVersion) return;
 
     loading.textContent =
-      "Sorry! DEEP PACE couldn't connect to the AI. " +
-      (error.message || "Please try again.");
+      "Connection error: " + error.message;
 
     loading.classList.add("error");
 
     conversation.pop();
 
-    console.error("DEEP PACE error:", error);
+    statusBox.textContent = "AI connection failed";
 
   } finally {
-    if (currentVersion === chatVersion) {
+
+    if (version === chatVersion) {
       busy = false;
       sendButton.disabled = false;
       sendButton.textContent = "Send";
-      promptBox.focus();
     }
   }
 }
@@ -370,19 +452,20 @@ function newChat() {
   chatVersion++;
   conversation = [];
   busy = false;
+  lastReply = "";
 
   sendButton.disabled = false;
   sendButton.textContent = "Send";
 
-  messages.innerHTML = `
+  messagesBox.innerHTML = `
     <div class="welcome" id="welcome">
-      <h1>DEEP PACE AI</h1>
-      <p>Your intelligent assistant. What shall we explore?</p>
-      <small>Welcome! What would you like to do today?</small>
+      <h1>Think Deeper. Move Faster.</h1>
+      <p>Your AI assistant. What shall we explore?</p>
     </div>
   `;
 
   promptBox.value = "";
+  statusBox.textContent = "New chat started";
 }
 
 function clearChat() {
@@ -393,15 +476,107 @@ function toggleTheme() {
   document.body.classList.toggle("light");
 }
 
-promptBox.addEventListener("keydown", function(event) {
+function startVoice() {
+
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    statusBox.textContent =
+      "Voice input is not supported by this browser.";
+    return;
+  }
+
+  const recognition = new Recognition();
+
+  recognition.lang = "en-IN";
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    statusBox.textContent = "Listening...";
+  };
+
+  recognition.onresult = event => {
+    promptBox.value =
+      event.results[0][0].transcript;
+
+    statusBox.textContent = "Voice converted to text";
+  };
+
+  recognition.onerror = () => {
+    statusBox.textContent = "Voice recognition failed";
+  };
+
+  recognition.onend = () => {
+    if (statusBox.textContent === "Listening...") {
+      statusBox.textContent = "AI assistant ready";
+    }
+  };
+
+  recognition.start();
+}
+
+function speakLast() {
+
+  if (!lastReply) {
+    statusBox.textContent = "No AI reply to read yet.";
+    return;
+  }
+
+  if (!("speechSynthesis" in window)) {
+    statusBox.textContent = "Speech output not supported.";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(lastReply);
+
+  speech.lang = "en-IN";
+
+  window.speechSynthesis.speak(speech);
+}
+
+function selectImage() {
+
+  const file =
+    document.getElementById("imageInput").files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    statusBox.textContent = "Please select an image file.";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    statusBox.textContent = "Image must be smaller than 5 MB.";
+    document.getElementById("imageInput").value = "";
+    return;
+  }
+
+  selectedImage = file;
+
+  document.getElementById("imagePreview").textContent =
+    "Selected image: " + file.name +
+    " (Image understanding will be connected later.)";
+
+  statusBox.textContent = "Image selected";
+}
+
+promptBox.addEventListener("keydown",event => {
+
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
     sendMessage();
   }
+
 });
 </script>
 
 </body>
 </html>
+
 
 
