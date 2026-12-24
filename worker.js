@@ -3,15 +3,40 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // CORS / JSON response helper
+    const json = (data, status = 200) => {
+      return Response.json(data, {
+        status,
+        headers: {
+          "Cache-Control": "no-store"
+        }
+      });
+    };
+
+    // HEALTH CHECK
+    if (url.pathname === "/api/health" && request.method === "GET") {
+      return json({
+        name: "DEEP PACE 2.0",
+        status: "online",
+        aiConfigured: Boolean(env.AI)
+      });
+    }
+
     // AI CHAT API
     if (url.pathname === "/api/chat" && request.method === "POST") {
       try {
         // Check AI binding
         if (!env.AI) {
-          return Response.json(
-            { error: "AI binding is missing. Check Cloudflare settings." },
-            { status: 500 }
-          );
+          return json({
+            error: "AI binding is missing. Check Cloudflare settings."
+          }, 503);
+        }
+
+        // Validate content type
+        if (!request.headers.get("content-type")?.includes("application/json")) {
+          return json({
+            error: "Please send JSON data."
+          }, 415);
         }
 
         // Read request body
@@ -20,67 +45,99 @@ export default {
 
         // Validate messages
         if (!Array.isArray(messages) || messages.length === 0) {
-          return Response.json(
-            { error: "Please enter a message." },
-            { status: 400 }
-          );
+          return json({
+            error: "Please enter a message."
+          }, 400);
         }
 
-        // Keep only the latest 10 messages
+        // Keep only valid recent messages
         const safeMessages = messages
           .slice(-10)
           .filter(message =>
             message &&
             ["user", "assistant"].includes(message.role) &&
-            typeof message.content === "string"
+            typeof message.content === "string" &&
+            message.content.trim().length > 0 &&
+            message.content.length <= 12000
           );
 
-        if (safeMessages.length === 0) {
-          return Response.json(
-            { error: "No valid messages were provided." },
-            { status: 400 }
-          );
+        if (
+          safeMessages.length === 0 ||
+          safeMessages[safeMessages.length - 1].role !== "user"
+        ) {
+          return json({
+            error: "Please provide a valid user message."
+          }, 400);
         }
+
+        // DEEP PACE 2.0 personality
+        const systemMessage = {
+          role: "system",
+          content: `
+You are DEEP PACE 2.0, a helpful AI assistant.
+
+Your main areas:
+1. General knowledge.
+2. Education and problem solving.
+3. Coding and programming.
+4. Science and mathematics.
+5. Writing and creativity.
+
+Your behaviour:
+- Give accurate and clear answers.
+- Explain difficult concepts step by step.
+- Use simple language when appropriate.
+- Help users understand concepts.
+- Write clean and understandable code.
+- Be honest when uncertain.
+- Never invent sources or facts.
+- Organize longer answers with headings and lists.
+
+Your identity:
+Name: DEEP PACE 2.0
+Tagline: Think Deeper. Move Faster.
+`
+        };
 
         // Call Cloudflare Workers AI
         const result = await env.AI.run(
           "@cf/meta/llama-3.1-8b-instruct-fast",
           {
             messages: [
-              {
-                role: "system",
-                content:
-                  "You are DEEP PACE, a smart, friendly and helpful AI assistant. Give accurate, clear and easy-to-understand answers. Explain difficult topics step by step."
-              },
+              systemMessage,
               ...safeMessages
             ]
           }
         );
 
-        // Return AI response
+        // Validate model response
         if (!result || typeof result.response !== "string") {
-          return Response.json(
-            { error: "The AI model returned an empty response." },
-            { status: 502 }
-          );
+          return json({
+            error: "The AI model returned an empty response."
+          }, 502);
         }
 
-        return Response.json({
+        // Return AI response
+        return json({
+          name: "DEEP PACE 2.0",
           reply: result.response
         });
 
       } catch (error) {
-        // Log actual error in Cloudflare logs
-        console.error("DEEP PACE AI ERROR:", error);
+        // Server-side logging
+        console.error("DEEP PACE 2.0 ERROR:", error);
 
-        return Response.json(
-          {
-            error: "AI request failed.",
-            details: String(error?.message || error)
-          },
-          { status: 500 }
-        );
+        return json({
+          error: "AI request failed. Please try again."
+        }, 500);
       }
+    }
+
+    // Unknown API route
+    if (url.pathname.startsWith("/api/")) {
+      return json({
+        error: "API endpoint not found."
+      }, 404);
     }
 
     // Serve website files
